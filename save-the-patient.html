@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save the Patient | Plasmid Learning Suite</title>
+  <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand" href="index.html"><span class="brand-mark" data-icon="plasmid"></span><span>Plasmid Learning Suite</span></a>
+        <span class="creator-badge">Made by Nirvik Shrestha</span>
+      </div>
+      <nav class="nav-links" aria-label="Tools">
+        <a href="plasmid-builder.html"><span data-icon="builder"></span><span>Plasmid Builder</span></a>
+        <a href="restriction-enzyme.html"><span data-icon="enzyme"></span><span>Restriction Enzymes</span></a>
+      </nav>
+    </header>
+
+    <section class="tool-intro" aria-labelledby="page-title">
+      <div class="intro-icon" data-icon="patient"></div>
+      <div>
+        <p class="eyebrow">Narrative cloning game</p>
+        <h1 id="page-title">Save the Patient</h1>
+        <p class="lede">A child needs safe recombinant human growth hormone. Make each cloning decision and track how well your treatment pipeline works.</p>
+      </div>
+    </section>
+
+    <section class="tool-layout" aria-live="polite">
+      <article class="panel">
+        <div id="progress" class="progress-dots" aria-label="Progress"></div>
+        <p id="step-label" class="eyebrow"></p>
+        <h2 id="step-title"></h2>
+        <p id="step-text"></p>
+        <div id="choices" class="choice-list"></div>
+        <div id="feedback"></div>
+      </article>
+      <aside class="panel">
+        <p class="eyebrow">Clinic status</p>
+        <h2 id="score">0 points</h2>
+        <p class="muted">Correct choices add 100 points. The goal is to clone the HGH gene, confirm recombinant bacteria, and express the protein.</p>
+        <div class="pill-row" id="terms"></div>
+      </aside>
+    </section>
+  </main>
+  <script src="js/icons.js"></script>
+  <script src="js/learning-visuals.js"></script>
+  <script src="js/save-the-patient.js"></script>
+</body>
+</html>

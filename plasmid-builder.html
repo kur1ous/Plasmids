@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plasmid Builder | Plasmid Learning Suite</title>
+  <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand" href="index.html"><span class="brand-mark" data-icon="plasmid"></span><span>Plasmid Learning Suite</span></a>
+        <span class="creator-badge">Made by Nirvik Shrestha</span>
+      </div>
+      <nav class="nav-links" aria-label="Tools">
+        <a href="save-the-patient.html"><span data-icon="patient"></span><span>Save the Patient</span></a>
+        <a href="restriction-enzyme.html"><span data-icon="enzyme"></span><span>Restriction Enzymes</span></a>
+      </nav>
+    </header>
+
+    <section class="tool-intro" aria-labelledby="page-title">
+      <div class="intro-icon" data-icon="builder"></div>
+      <div>
+        <p class="eyebrow">Builder and cloning simulator</p>
+        <h1 id="page-title">Plasmid Builder</h1>
+        <p class="lede">Place the core vector features on a plasmid, then walk through the cloning pipeline that creates recombinant DNA in bacteria.</p>
+      </div>
+    </section>
+
+    <section class="tool-layout">
+      <article class="panel plasmid-stage">
+        <svg id="plasmid-svg" class="plasmid-svg" viewBox="0 0 300 300" role="img" aria-label="Circular plasmid with component slots"></svg>
+        <div id="builder-message" class="status-message">Select a component, then choose its matching slot on the plasmid.</div>
+      </article>
+      <aside class="panel">
+        <p class="eyebrow">Components</p>
+        <div id="component-list" class="component-list"></div>
+        <div id="mcs-callout"></div>
+      </aside>
+    </section>
+
+    <section id="pipeline" class="panel" hidden>
+      <p class="eyebrow">Phase 2</p>
+      <h2>Cloning pipeline</h2>
+      <div id="pipeline-tabs" class="tab-strip" role="tablist"></div>
+      <div id="pipeline-content"></div>
+    </section>
+  </main>
+  <script src="js/icons.js"></script>
+  <script src="js/learning-visuals.js"></script>
+  <script src="js/plasmid-builder.js"></script>
+</body>
+</html>

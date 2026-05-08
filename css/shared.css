@@ -1,0 +1,1139 @@
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f4ef;
+  --text-primary: #1a1a18;
+  --text-secondary: #5f5e5a;
+  --border-subtle: rgba(0, 0, 0, 0.12);
+  --ori: #378add;
+  --antibiotic: #1d9e75;
+  --promoter: #ba7517;
+  --mcs: #d85a30;
+  --lacz: #7f77dd;
+  --base-a: #dff5ec;
+  --base-a-text: #226f58;
+  --base-t: #fde8df;
+  --base-t-text: #9b442c;
+  --base-g: #dcecfb;
+  --base-g-text: #1c5f9d;
+  --base-c: #eceafd;
+  --base-c-text: #4f48a8;
+  --success-bg: #dff5ec;
+  --success-text: #145f49;
+  --danger-bg: #fde8df;
+  --danger-text: #91351f;
+  --warning-bg: #f8ebd9;
+  --warning-text: #7a490f;
+  --focus: #378add;
+  --sticky: #f0997b;
+  --enzyme: #d99b3d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1a18;
+    --bg-secondary: #242420;
+    --text-primary: #e8e6de;
+    --text-secondary: #9c9a92;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --base-a: #173f34;
+    --base-a-text: #8be0c4;
+    --base-t: #49251c;
+    --base-t-text: #ffb199;
+    --base-g: #183653;
+    --base-g-text: #89c5f5;
+    --base-c: #292456;
+    --base-c-text: #b8b0ff;
+    --success-bg: #173f34;
+    --success-text: #8be0c4;
+    --danger-bg: #49251c;
+    --danger-text: #ffb199;
+    --warning-bg: #3f2f1a;
+    --warning-text: #e2b46e;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--ori);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.icon {
+  display: block;
+  flex: 0 0 auto;
+  height: 1.15em;
+  width: 1.15em;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button,
+.button-link {
+  align-items: center;
+  background: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 8px;
+  color: var(--bg-primary);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+
+button.secondary,
+.button-link.secondary {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.button-link .icon,
+button .icon,
+.nav-links .icon {
+  height: 18px;
+  width: 18px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.page-shell {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 24px 20px 56px;
+}
+
+.site-header {
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+}
+
+.brand {
+  align-items: center;
+  color: var(--text-primary);
+  display: inline-flex;
+  gap: 10px;
+  font-weight: 700;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.brand-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.creator-badge {
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.brand-mark,
+.intro-icon,
+.card-icon {
+  align-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--ori);
+  display: inline-flex;
+  justify-content: center;
+}
+
+.brand-mark {
+  height: 36px;
+  width: 36px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-links a {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-primary);
+  display: inline-flex;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-subtle);
+}
+
+.eyebrow,
+.label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.lede {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 760px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card,
+.panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.card p,
+.muted {
+  color: var(--text-secondary);
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card .button-link {
+  margin-top: auto;
+}
+
+.card-icon {
+  height: 48px;
+  margin-bottom: 16px;
+  width: 48px;
+}
+
+.hero {
+  align-items: end;
+  display: grid;
+  isolation: isolate;
+  min-height: 48vh;
+  padding-bottom: 32px;
+  position: relative;
+}
+
+.hero-visual {
+  color: var(--mcs);
+  opacity: 0.1;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 18px;
+  width: min(48vw, 420px);
+  z-index: -1;
+}
+
+.hero-visual .icon {
+  height: 100%;
+  width: 100%;
+}
+
+.tool-intro {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-bottom: 28px;
+}
+
+.intro-icon {
+  color: var(--mcs);
+  height: 56px;
+  margin-top: 4px;
+  width: 56px;
+}
+
+.tool-layout {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+}
+
+.choice-list,
+.component-list,
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
+.choice.correct {
+  background: var(--success-bg);
+  border-color: var(--success-text);
+  color: var(--success-text);
+}
+
+.choice.wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-text);
+  color: var(--danger-text);
+}
+
+.feedback,
+.status-message,
+.callout {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  margin-top: 16px;
+  padding: 12px;
+}
+
+.status-message p,
+.feedback p:last-child {
+  margin-bottom: 0;
+}
+
+.feedback.success,
+.status-message.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.feedback.error,
+.status-message.error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.callout {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.progress-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.dot {
+  background: var(--border-subtle);
+  border-radius: 999px;
+  height: 10px;
+  width: 28px;
+}
+
+.dot.done {
+  background: var(--antibiotic);
+}
+
+.dot.active {
+  background: var(--ori);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  padding: 4px 10px;
+}
+
+.plasmid-stage {
+  align-items: center;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+.plasmid-svg {
+  max-width: 340px;
+  width: 100%;
+}
+
+.slot {
+  fill: none;
+  pointer-events: none;
+  stroke: var(--border-subtle);
+  stroke-linecap: round;
+  stroke-width: 26;
+}
+
+.slot-hit {
+  cursor: pointer;
+  fill: transparent;
+  pointer-events: all;
+  stroke: none;
+}
+
+.slot.placed[data-component="ori"] {
+  stroke: var(--ori);
+}
+
+.slot.placed[data-component="antibiotic"] {
+  stroke: var(--antibiotic);
+}
+
+.slot.placed[data-component="promoter"] {
+  stroke: var(--promoter);
+}
+
+.slot.placed[data-component="mcs"] {
+  stroke: var(--mcs);
+}
+
+.slot.placed[data-component="lacz"] {
+  stroke: var(--lacz);
+}
+
+.slot.placing {
+  stroke: var(--text-primary);
+  stroke-dasharray: 8 8;
+}
+
+.component-chip {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.component-chip.selected {
+  border-color: var(--ori);
+}
+
+.component-chip.placed {
+  opacity: 0.45;
+}
+
+.tab-strip {
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}
+
+.tab-strip button {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.tab-strip button.active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.petri {
+  align-content: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, 44px);
+  height: 190px;
+  justify-content: center;
+  margin: 16px 0;
+  width: 190px;
+}
+
+.colony {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-subtle);
+  border-radius: 50%;
+  min-height: 44px;
+  padding: 0;
+}
+
+.colony.blue {
+  background: var(--ori);
+}
+
+.colony.white {
+  background: var(--bg-primary);
+}
+
+.colony.selected {
+  border-color: var(--mcs);
+  border-width: 4px;
+}
+
+.sequence-toolbar {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+select,
+input {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.animation-canvas {
+  margin-top: 16px;
+  min-height: 260px;
+  overflow-x: auto;
+  padding: 48px 12px 20px;
+  position: relative;
+}
+
+.dna-wrap {
+  margin: 0 auto;
+  min-width: 560px;
+  position: relative;
+  width: max-content;
+}
+
+.strand {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.strand-label {
+  color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  width: 26px;
+}
+
+.base {
+  align-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  display: inline-flex;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  height: 32px;
+  justify-content: center;
+  transition: background-color 200ms ease, margin-right 400ms ease, transform 500ms ease;
+  width: 32px;
+}
+
+.base[data-base="A"] {
+  background: var(--base-a);
+  color: var(--base-a-text);
+}
+
+.base[data-base="T"] {
+  background: var(--base-t);
+  color: var(--base-t-text);
+}
+
+.base[data-base="G"] {
+  background: var(--base-g);
+  color: var(--base-g-text);
+}
+
+.base[data-base="C"] {
+  background: var(--base-c);
+  color: var(--base-c-text);
+}
+
+.base.site {
+  border-color: var(--mcs);
+}
+
+.phase-binding .base.site,
+.phase-cutting .base.site,
+.phase-complete .base.site {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.phase-cutting .base.cut-after,
+.phase-complete .base.cut-after {
+  margin-right: 28px;
+  position: relative;
+}
+
+.phase-cutting .base.cut-after::after,
+.phase-complete .base.cut-after::after {
+  border-right: 2px dashed var(--text-secondary);
+  content: "";
+  height: 42px;
+  position: absolute;
+  right: -16px;
+  top: -5px;
+}
+
+.phase-complete .base.left-fragment {
+  transform: translateX(-20px);
+}
+
+.phase-complete .base.right-fragment {
+  transform: translateX(20px);
+}
+
+.phase-complete .base.overhang {
+  background: var(--sticky);
+  color: var(--text-primary);
+}
+
+.phase-complete .base.blunt-edge {
+  border-color: var(--mcs);
+  outline: 2px solid var(--mcs);
+  outline-offset: 2px;
+}
+
+.enzyme {
+  align-items: center;
+  background: var(--enzyme);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-primary);
+  display: none;
+  font-weight: 700;
+  height: 40px;
+  justify-content: center;
+  left: 50%;
+  position: absolute;
+  top: 8px;
+  transform: translate(-50%, -30px);
+  transition: opacity 350ms ease, transform 500ms ease;
+  width: 60px;
+}
+
+.phase-recognition .enzyme,
+.phase-binding .enzyme,
+.phase-cutting .enzyme,
+.phase-complete .enzyme {
+  display: flex;
+}
+
+.phase-binding .enzyme {
+  transform: translate(-50%, 22px);
+}
+
+.phase-cutting .enzyme {
+  opacity: 0.9;
+  transform: translate(-50%, 22px) scaleX(1.18);
+}
+
+.phase-complete .enzyme {
+  opacity: 0;
+  transform: translate(-50%, 22px) scaleX(1.4);
+}
+
+.phase-label,
+.sticky-label {
+  color: var(--text-secondary);
+  min-height: 24px;
+  text-align: center;
+}
+
+.try-panel {
+  display: none;
+  margin-top: 16px;
+}
+
+.try-panel.visible {
+  display: block;
+}
+
+.two-column {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 16px;
+}
+
+.mistake-replay,
+.step-animation {
+  align-items: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 112px minmax(0, 1fr);
+  margin: 12px 0;
+  padding: 12px;
+}
+
+.mistake-replay h3,
+.mistake-replay p,
+.step-animation p {
+  margin: 0;
+}
+
+.mistake-replay h3 {
+  font-size: 0.95rem;
+}
+
+.mistake-replay p,
+.step-animation p {
+  color: var(--text-secondary);
+}
+
+.replay-scene,
+.animation-stage {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  height: 74px;
+  overflow: hidden;
+  position: relative;
+}
+
+.replay-node,
+.stage-plasmid,
+.stage-insert,
+.stage-enzyme,
+.stage-cell,
+.stage-mrna,
+.stage-protein,
+.stage-colony,
+.replay-bar {
+  position: absolute;
+}
+
+.replay-node {
+  border: 2px solid var(--border-subtle);
+  border-radius: 50%;
+  height: 22px;
+  top: 26px;
+  width: 22px;
+}
+
+.replay-node-a {
+  background: var(--ori);
+  left: 16px;
+}
+
+.replay-node-b {
+  background: var(--mcs);
+  left: 45px;
+}
+
+.replay-node-c {
+  background: var(--lacz);
+  left: 74px;
+}
+
+.replay-bar {
+  border-top: 3px dashed var(--danger-text);
+  left: 25px;
+  top: 36px;
+  transform: rotate(-18deg);
+  width: 66px;
+}
+
+.stage-plasmid {
+  border: 5px solid var(--ori);
+  border-radius: 50%;
+  height: 48px;
+  left: 18px;
+  top: 13px;
+  width: 48px;
+}
+
+.stage-insert {
+  background: var(--mcs);
+  border-radius: 999px;
+  height: 8px;
+  left: 72px;
+  top: 34px;
+  width: 34px;
+}
+
+.stage-enzyme {
+  background: var(--enzyme);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  height: 22px;
+  left: 44px;
+  top: 2px;
+  width: 34px;
+}
+
+.stage-cell {
+  border: 3px solid var(--antibiotic);
+  border-radius: 999px;
+  height: 50px;
+  left: 54px;
+  top: 12px;
+  width: 72px;
+}
+
+.stage-mrna {
+  border-top: 3px solid var(--promoter);
+  left: 20px;
+  top: 42px;
+  width: 84px;
+}
+
+.stage-protein {
+  background: var(--lacz);
+  border-radius: 999px;
+  height: 18px;
+  left: 82px;
+  top: 19px;
+  width: 34px;
+}
+
+.stage-colony {
+  border: 2px solid var(--border-subtle);
+  border-radius: 50%;
+  height: 18px;
+  opacity: 0;
+  width: 18px;
+}
+
+.stage-colony-white {
+  background: var(--bg-primary);
+}
+
+.stage-colony-blue {
+  background: var(--ori);
+}
+
+.stage-colony-a {
+  left: 48px;
+  top: 18px;
+}
+
+.stage-colony-b {
+  left: 72px;
+  top: 38px;
+}
+
+.stage-colony-c {
+  left: 96px;
+  top: 18px;
+}
+
+.animation-digestion .stage-plasmid {
+  border-color: var(--mcs);
+}
+
+.animation-placement .stage-insert {
+  background: var(--antibiotic);
+}
+
+.animation-screening .stage-colony {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes recognitionPulse {
+    0%,
+    100% {
+      outline: 0 solid var(--mcs);
+    }
+    50% {
+      outline: 3px solid var(--mcs);
+      outline-offset: 2px;
+    }
+  }
+
+  @keyframes enzymeDock {
+    from {
+      transform: translate(-50%, -30px);
+    }
+    to {
+      transform: translate(-50%, 22px);
+    }
+  }
+
+  @keyframes replayMistake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    45% {
+      transform: translateX(10px);
+    }
+  }
+
+  @keyframes replayStrike {
+    from {
+      transform: translateX(-70px) rotate(-18deg);
+    }
+    to {
+      transform: translateX(0) rotate(-18deg);
+    }
+  }
+
+  @keyframes plasmidPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.12);
+    }
+  }
+
+  @keyframes insertSlide {
+    from {
+      opacity: 0.35;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-26px);
+    }
+  }
+
+  @keyframes enzymeDrop {
+    from {
+      opacity: 0.4;
+      transform: translateY(-18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes cellPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes transcriptGrow {
+    from {
+      width: 0;
+    }
+    to {
+      width: 84px;
+    }
+  }
+
+  @keyframes colonyPop {
+    0% {
+      transform: scale(0.5);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .phase-recognition .base.site {
+    animation: recognitionPulse 800ms ease-in-out;
+  }
+
+  .phase-recognition .enzyme {
+    animation: enzymeDock 800ms ease forwards;
+  }
+
+  .mistake-replay .replay-node-b {
+    animation: replayMistake 900ms ease-in-out;
+  }
+
+  .mistake-replay .replay-bar {
+    animation: replayStrike 600ms ease-out;
+  }
+
+  .step-animation .stage-plasmid {
+    animation: plasmidPulse 1600ms ease-in-out;
+  }
+
+  .animation-digestion .stage-enzyme {
+    animation: enzymeDrop 1600ms ease-out;
+  }
+
+  .animation-ligation .stage-insert,
+  .animation-placement .stage-insert,
+  .animation-transformation .stage-plasmid {
+    animation: insertSlide 1600ms ease-out forwards;
+  }
+
+  .animation-transformation .stage-cell,
+  .animation-selection .stage-cell,
+  .animation-screening .stage-cell {
+    animation: cellPulse 1600ms ease-in-out;
+  }
+
+  .animation-expression .stage-mrna {
+    animation: transcriptGrow 1600ms ease-out forwards;
+  }
+
+  .animation-screening .stage-colony {
+    animation: colonyPop 1400ms ease-out forwards;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header,
+  .sequence-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-shell {
+    padding: 16px 14px 40px;
+  }
+
+  .site-header {
+    margin-bottom: 24px;
+  }
+
+  .brand-group {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .creator-badge {
+    margin-left: 46px;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links a {
+    justify-content: flex-start;
+  }
+
+  .hero {
+    min-height: 36vh;
+    padding-bottom: 24px;
+  }
+
+  .hero-visual {
+    opacity: 0.08;
+    right: -56px;
+    top: 0;
+    width: 260px;
+  }
+
+  .tool-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-icon {
+    height: 48px;
+    width: 48px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-layout {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .mistake-replay,
+  .step-animation {
+    grid-template-columns: 1fr;
+  }
+}

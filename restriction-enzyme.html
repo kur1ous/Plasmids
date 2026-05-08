@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restriction Enzyme Animation | Plasmid Learning Suite</title>
+  <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand" href="index.html"><span class="brand-mark" data-icon="plasmid"></span><span>Plasmid Learning Suite</span></a>
+        <span class="creator-badge">Made by Nirvik Shrestha</span>
+      </div>
+      <nav class="nav-links" aria-label="Tools">
+        <a href="save-the-patient.html"><span data-icon="patient"></span><span>Save the Patient</span></a>
+        <a href="plasmid-builder.html"><span data-icon="builder"></span><span>Plasmid Builder</span></a>
+      </nav>
+    </header>
+
+    <section class="tool-intro" aria-labelledby="page-title">
+      <div class="intro-icon" data-icon="enzyme"></div>
+      <div>
+        <p class="eyebrow">Animated module</p>
+        <h1 id="page-title">Restriction Enzymes</h1>
+        <p class="lede">See how enzymes recognise palindromic restriction sites and cut DNA at staggered positions to form sticky ends.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Restriction enzyme animation">
+      <div class="sequence-toolbar">
+        <label class="field">
+          <span class="label">Enzyme</span>
+          <select id="enzyme-select">
+            <option>EcoRI</option>
+            <option>BamHI</option>
+            <option>HindIII</option>
+          </select>
+        </label>
+        <div class="choice-list">
+          <button id="cut-button" type="button">Cut DNA</button>
+          <button id="reset-button" class="secondary" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div id="animation-canvas" class="animation-canvas">
+        <div id="dna-wrap" class="dna-wrap"></div>
+        <p id="phase-label" class="phase-label"></p>
+        <p id="sticky-label" class="sticky-label"></p>
+      </div>
+
+      <div class="two-column">
+        <article class="panel">
+          <p class="eyebrow">What just happened?</p>
+          <p id="annotation-text">Choose an enzyme and start the animation to watch the recognition site.</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Key terms</p>
+          <div class="pill-row">
+            <span class="pill">Palindrome</span>
+            <span class="pill">Restriction site</span>
+            <span class="pill">Sticky ends</span>
+            <span class="pill">Staggered cut</span>
+          </div>
+        </article>
+      </div>
+
+      <form id="try-form" class="panel try-panel">
+        <label class="field">
+          <span class="label">Enter your own 6-base sequence</span>
+          <input id="sequence-input" maxlength="6" minlength="6" pattern="[ACGTacgt]{6}" placeholder="GAATTC" autocomplete="off">
+        </label>
+        <button type="submit">Check palindrome</button>
+        <p id="try-result" class="status-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-label="Blunt end animation">
+      <div class="sequence-toolbar">
+        <div>
+          <p class="eyebrow">Compare the cut</p>
+          <h2>Blunt Ends</h2>
+          <p class="muted">SmaI recognises the palindromic site CCCGGG and cuts straight across both DNA strands, leaving no overhang.</p>
+        </div>
+        <div class="choice-list">
+          <button id="blunt-cut-button" type="button">Cut Blunt DNA</button>
+          <button id="blunt-reset-button" class="secondary" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div id="blunt-animation-canvas" class="animation-canvas">
+        <div id="blunt-dna-wrap" class="dna-wrap"></div>
+        <p id="blunt-phase-label" class="phase-label"></p>
+        <p id="blunt-end-label" class="sticky-label"></p>
+      </div>
+
+      <div class="two-column">
+        <article class="panel">
+          <p class="eyebrow">What just happened?</p>
+          <p id="blunt-annotation-text">Start the blunt-end animation to compare it with sticky ends.</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Key terms</p>
+          <div class="pill-row">
+            <span class="pill">Blunt ends</span>
+            <span class="pill">Straight cut</span>
+            <span class="pill">No overhang</span>
+            <span class="pill">Restriction site</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="js/icons.js"></script>
+  <script src="js/restriction-enzyme.logic.js"></script>
+  <script src="js/restriction-enzyme.js"></script>
+</body>
+</html>
